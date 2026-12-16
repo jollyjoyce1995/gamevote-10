@@ -1,8 +1,8 @@
 <template>
-  <main class="min-h-[calc(100vh-120px)] flex flex-col items-center justify-center px-6 py-10">
+  <main class="flex flex-col items-center px-4 py-6 sm:min-h-[calc(100vh-120px)] sm:justify-center sm:px-6 sm:py-10">
     <div class="w-full max-w-5xl">
     <!-- Header -->
-    <div class="flex items-center justify-between mb-8">
+    <div class="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <h1 class="text-3xl font-extrabold">
           <span class="grad-text">Parties</span>

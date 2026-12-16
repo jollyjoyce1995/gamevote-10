@@ -1,5 +1,5 @@
 <template>
-  <main class="min-h-[calc(100vh-120px)] flex flex-col items-center justify-center px-6 py-8">
+  <main class="flex flex-col items-center px-4 py-6 sm:min-h-[calc(100vh-120px)] sm:justify-center sm:px-6 sm:py-8">
     <div class="w-full max-w-4xl">
       <!-- Loading -->
       <div v-if="loading" class="flex justify-center py-20">
@@ -15,8 +15,8 @@
       <template v-else-if="party">
         <!-- Party Header -->
         <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
-          <div>
-            <div class="flex items-center gap-3 mb-1">
+          <div class="min-w-0 wrap-anywhere">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1">
               <h1 class="text-2xl font-extrabold">Party <span class="grad-text font-mono">{{ party.code }}</span></h1>
               <span :class="statusBadge(party.status!)" class="badge">{{ party.status }}</span>
               <span v-if="party.currentRound" class="badge" style="background:var(--c-surface);color:var(--c-text)">Round {{ party.currentRound }}</span>
@@ -28,7 +28,7 @@
         </div>
 
         <!-- Tabs -->
-        <div class="flex gap-2 mb-6 border-b" style="border-color: var(--c-border)">
+        <div class="mb-6 grid grid-cols-3 gap-1 border-b sm:flex sm:gap-2" style="border-color: var(--c-border)">
           <button
             v-for="tab in tabs"
             :key="tab.key"
@@ -45,7 +45,7 @@
           <PartyNomination/>
           <div class="mt-4 flex justify-end">
             <button
-              class="btn btn-primary"
+              class="btn btn-primary w-full sm:w-auto"
               :disabled="advancing || (party.options?.length ?? 0) === 0"
               @click="advance('VOTING')"
             >
@@ -58,7 +58,7 @@
           <PartyVoting/>
           <div class="mt-4 flex justify-end">
             <button
-              class="btn btn-primary"
+              class="btn btn-primary w-full sm:w-auto"
               :disabled="advancing"
               @click="advance('RESULTS')"
             >
@@ -71,7 +71,7 @@
           <PartyResults/>
           <div class="mt-4 flex justify-end">
             <button
-              class="btn btn-primary"
+              class="btn btn-primary w-full sm:w-auto"
               :disabled="restarting"
               @click="newRound"
             >
@@ -238,5 +238,12 @@ onUnmounted(() => {
 .tab-btn-active {
   color: var(--c-primary);
   border-bottom-color: var(--c-primary);
+}
+@media (width < 40rem) {
+  .tab-btn {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.125rem;
+    font-size: 0.8125rem;
+  }
 }
 </style>

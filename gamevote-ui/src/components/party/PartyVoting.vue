@@ -2,7 +2,7 @@
   <section>
     <div v-if="alreadyVoted" class="card text-center py-8">
       <p class="text-lg mb-2">✅ You've voted!</p>
-      <p class="text-sm" style="color:var(--c-muted)">Waiting for others: {{
+      <p class="text-sm wrap-anywhere" style="color:var(--c-muted)">Waiting for others: {{
           outstanding.join(', ') || 'All done!'
         }}</p>
     </div>
@@ -16,7 +16,6 @@
             :game="opt"
             :like="currentVotes[opt.name!] ?? 0"
             @like="vote"
-            class="flex items-center gap-3 p-3 rounded-xl"
         />
       </div>
       <button class="btn btn-primary w-full mt-6" :disabled="submittingVote" @click="submitVotes">

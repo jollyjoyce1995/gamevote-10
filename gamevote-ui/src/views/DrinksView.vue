@@ -1,10 +1,10 @@
 <template>
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+  <main class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
     <!-- Toast Notification -->
     <Transition name="toast">
       <div
         v-if="toastMsg"
-        class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3 rounded-2xl shadow-2xl text-white font-medium text-sm backdrop-blur-md"
+        class="fixed inset-x-4 bottom-4 z-50 flex items-center gap-3 px-5 py-3 rounded-2xl shadow-2xl wrap-anywhere text-white font-medium text-sm backdrop-blur-md sm:left-auto sm:right-6 sm:bottom-6"
         style="background: linear-gradient(135deg, rgba(99,102,241,0.95), rgba(139,92,246,0.95)); border: 1px solid rgba(255,255,255,0.2);"
       >
         <span>{{ toastMsg }}</span>
@@ -15,12 +15,12 @@
     <header class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8">
       <div>
         <div class="flex items-center gap-3 flex-wrap">
-          <h1 class="text-3xl font-extrabold tracking-tight">🍺 Drinks Tracker</h1>
+          <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">🍺 Drinks Tracker</h1>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             Live Sync
           </span>
-          <span class="px-2.5 py-1 rounded-full text-xs font-mono font-medium" style="background:var(--c-surface);border:1px solid var(--c-border);color:var(--c-muted)">
+          <span class="min-w-0 wrap-anywhere px-2.5 py-1 rounded-full text-xs font-mono font-medium" style="background:var(--c-surface);border:1px solid var(--c-border);color:var(--c-muted)">
             Party {{ code }}
           </span>
         </div>
@@ -33,17 +33,17 @@
         <!-- Current Logged In User Pill -->
         <div
           v-if="currentUser"
-          class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl"
+          class="flex min-w-0 max-w-full items-center gap-2.5 px-3.5 py-2 rounded-xl"
           style="background:var(--c-surface);border:1px solid var(--c-border)"
         >
-          <div class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs" style="background:linear-gradient(135deg, var(--c-accent), var(--c-accent2));color:#fff">
+          <div class="w-7 h-7 shrink-0 rounded-lg flex items-center justify-center font-bold text-xs" style="background:linear-gradient(135deg, var(--c-accent), var(--c-accent2));color:#fff">
             {{ currentUser.charAt(0).toUpperCase() }}
           </div>
-          <div class="text-xs">
+          <div class="min-w-0 wrap-anywhere text-xs">
             <div class="text-xs text-muted leading-none">Logged in as</div>
             <div class="font-bold text-sm leading-tight text-white">{{ currentUser }}</div>
           </div>
-          <span class="ml-1 text-xs px-2 py-0.5 rounded-full font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+          <span class="ml-1 shrink-0 text-xs px-2 py-0.5 rounded-full font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
             {{ myBeersTotal.toFixed(1) }} 🍺
           </span>
         </div>
@@ -55,7 +55,7 @@
     </header>
 
     <!-- Stats Ribbon -->
-    <div class="grid grid-cols-2 lg:grid-cols-5 gap-3.5 mb-8">
+    <div class="mb-8 grid grid-cols-2 gap-2 sm:gap-3.5 lg:grid-cols-5">
       <!-- 1. Party Beers -->
       <div class="stat-card">
         <div class="flex items-center justify-between text-muted text-xs font-semibold uppercase tracking-wider mb-1">
@@ -89,7 +89,7 @@
         @click="toggleBacUnit"
       >
         <div class="flex items-center justify-between text-muted text-xs font-semibold uppercase tracking-wider mb-1">
-          <span class="flex items-center gap-1.5">
+          <span class="flex flex-wrap items-center gap-1.5">
             <span>Your Blood Alcohol</span>
             <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-white/10 text-indigo-300 group-hover:bg-indigo-500/30 transition-colors">
               {{ bacUnit === 'promille' ? '‰' : '%' }}
@@ -144,9 +144,9 @@
     <section class="mb-10">
       <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
         <div>
-          <h2 class="text-lg font-bold flex items-center gap-2">
+          <h2 class="text-lg font-bold flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>⚡ Quick Log Drink</span>
-            <span class="text-xs font-normal text-muted">Tap to log 1 drink for <strong>{{ currentUser || 'yourself' }}</strong></span>
+            <span class="min-w-0 wrap-anywhere text-xs font-normal text-muted">Tap to log 1 drink for <strong>{{ currentUser || 'yourself' }}</strong></span>
           </h2>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -423,8 +423,8 @@
         <!-- 2. Party Custom Drinks (Hidden by default, optionally shown) -->
         <Transition name="expand">
           <div v-if="showCustomPartyDrinks && partyCustomDrinks.length > 0" class="pt-3 border-t border-white/5">
-            <div class="text-xs font-semibold text-purple-300 uppercase tracking-wider mb-2.5 flex items-center justify-between">
-              <span class="flex items-center gap-1.5">
+            <div class="text-xs font-semibold text-purple-300 uppercase tracking-wider mb-2.5 flex items-start justify-between gap-2">
+              <span class="flex min-w-0 flex-wrap items-center gap-1.5 wrap-anywhere">
                 <span>🪄 Custom Drinks for Party {{ code }}</span>
                 <span class="text-muted font-normal text-[11px]">(Only drinks from this party)</span>
               </span>
@@ -467,9 +467,9 @@
     <!-- Intuitive Custom Drink Builder (Expandable / Inline) -->
     <Transition name="expand">
       <section v-if="showCustomBuilder" class="card mb-10 overflow-hidden border-indigo-500/40 shadow-xl" style="background: linear-gradient(180deg, var(--c-surface), #121622);">
-        <div class="flex items-center justify-between mb-5 border-b border-white/5 pb-4">
+        <div class="flex items-start justify-between gap-2 mb-5 border-b border-white/5 pb-4 sm:items-center">
           <div>
-            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <h3 class="text-lg font-bold text-white flex flex-wrap items-center gap-2">
               <span>🪄 Add Custom Drink</span>
               <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 Calculator & Presets
@@ -481,7 +481,7 @@
           </div>
           <button
             type="button"
-            class="text-muted hover:text-white text-lg p-1"
+            class="min-h-11 min-w-11 shrink-0 text-muted hover:text-white text-lg p-1 sm:min-h-0 sm:min-w-0"
             @click="showCustomBuilder = false"
           >
             ✕
@@ -522,7 +522,7 @@
                 <input
                   v-model="custom.name"
                   type="text"
-                  class="input pl-10"
+                  class="input drink-name-input"
                   placeholder="e.g. Gin Tonic, Tequila Shot, IPA..."
                 />
                 <span class="absolute left-3 top-2.5 text-lg select-none">
@@ -608,7 +608,7 @@
               </div>
             </div>
 
-            <div class="mt-4 flex gap-2">
+            <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
               <button
                 type="button"
                 class="btn btn-primary flex-1 text-sm justify-center py-2.5"
@@ -634,9 +634,9 @@
     <!-- Analytics & Big Charts Section -->
     <section class="card mb-12 overflow-hidden">
       <!-- Chart Navigation Bar (Large Tabs) -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-white/5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b border-white/5">
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <h2 class="text-xl font-bold text-white">📊 Analytics & Timeline</h2>
             <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
               Interactive View
@@ -648,7 +648,7 @@
         </div>
 
         <!-- View Switcher Tabs -->
-        <div class="flex items-center gap-1.5 p-1 rounded-2xl bg-black/30 border border-white/5 overflow-x-auto text-xs">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/30 border border-white/5 text-xs sm:flex sm:flex-wrap">
           <button
             type="button"
             class="chart-tab-btn"
@@ -688,15 +688,15 @@
       <div v-show="activeChartTab === 'bac' || activeChartTab === 'all'" class="mb-8">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div class="flex items-center gap-3 flex-wrap">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <h3 class="text-base font-bold text-white flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>🩸 Blood Alcohol (BAC) Verlauf</span>
               <span class="text-xs font-normal text-muted">Absorption & elimination curve over time</span>
             </h3>
 
             <!-- Attendee selector for BAC -->
-            <div class="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-xl px-2.5 py-1 text-xs">
+            <div class="flex min-w-0 max-w-full items-center gap-1.5 bg-white/5 border border-white/10 rounded-xl px-2.5 py-1 text-xs">
               <span class="text-muted">Attendee:</span>
-              <select v-model="bacTargetAttendee" class="bg-transparent text-white font-semibold outline-none cursor-pointer">
+              <select v-model="bacTargetAttendee" class="min-w-0 truncate bg-transparent text-base text-white font-semibold outline-none cursor-pointer sm:text-xs">
                 <option v-for="a in attendeeList" :key="a" :value="a" class="bg-slate-900 text-white">
                   {{ a }}{{ a === currentUser ? ' (You)' : '' }}
                 </option>
@@ -736,7 +736,7 @@
           >
             <div>
               <div class="text-xs font-semibold text-muted mb-1.5">Biological Sex (Widmark ratio)</div>
-              <div class="flex gap-2">
+              <div class="flex flex-wrap gap-2">
                 <button
                   type="button"
                   class="px-3 py-1 rounded-xl text-xs font-semibold border transition-all"
@@ -819,7 +819,7 @@
         </div>
 
         <div v-else class="relative w-full chart-container">
-          <canvas ref="bacChartEl" style="height:380px;max-height:420px;width:100%"></canvas>
+          <canvas ref="bacChartEl" class="w-full"></canvas>
         </div>
       </div>
 
@@ -827,7 +827,7 @@
       <div v-show="activeChartTab === 'timeline' || activeChartTab === 'all'" class="mb-8" :class="{ 'pt-6 border-t border-white/5': activeChartTab === 'all' }">
         <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
           <div>
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <h3 class="text-base font-bold text-white flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>📈 Consumption Over Time</span>
               <span class="text-xs font-normal text-muted">Real-world pacing & cumulative beers</span>
             </h3>
@@ -851,7 +851,7 @@
         </div>
 
         <div v-else class="relative w-full chart-container">
-          <canvas ref="lineChartEl" style="height:380px;max-height:420px;width:100%"></canvas>
+          <canvas ref="lineChartEl" class="w-full"></canvas>
         </div>
       </div>
 
@@ -859,7 +859,7 @@
       <div v-show="activeChartTab === 'leaderboard' || activeChartTab === 'all'" :class="{ 'pt-6 border-t border-white/5': activeChartTab === 'all' }">
         <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
           <div>
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <h3 class="text-base font-bold text-white flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>🏆 Total Beer-Equivalents Leaderboard</span>
               <span class="text-xs font-normal text-muted">Ranked by total alcohol units</span>
             </h3>
@@ -876,7 +876,7 @@
         </div>
 
         <div v-else class="relative w-full chart-container">
-          <canvas ref="barChartEl" style="height:380px;max-height:420px;width:100%"></canvas>
+          <canvas ref="barChartEl" class="w-full"></canvas>
         </div>
       </div>
     </section>
@@ -931,18 +931,18 @@
           <div
             v-for="entry in filteredLog"
             :key="entry.id"
-            class="flex items-center justify-between px-4 py-3 rounded-xl transition-all hover:translate-x-0.5"
+            class="flex flex-wrap items-center justify-between gap-2 px-3 py-3 rounded-xl transition-all hover:translate-x-0.5 sm:flex-nowrap sm:px-4"
             :class="entry.attendee === currentUser ? 'border-indigo-500/30' : 'border-white/5'"
             style="background:var(--c-bg);border-width:1px;"
           >
             <!-- Left: Emoji + Attendee + Drink Name -->
-            <div class="flex items-center gap-3 min-w-0">
+            <div class="flex min-w-0 basis-full items-center gap-3 sm:flex-1">
               <span class="text-2xl flex-shrink-0 select-none">
                 {{ drinkEmoji(entry.drinkName) }}
               </span>
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-bold text-sm text-white truncate">
+                  <span class="min-w-0 wrap-anywhere font-bold text-sm text-white">
                     {{ entry.attendee }}
                   </span>
                   <span
@@ -951,11 +951,11 @@
                   >
                     You
                   </span>
-                  <span class="text-xs text-muted truncate">
+                  <span class="min-w-0 wrap-anywhere text-xs text-muted">
                     had a <strong class="text-slate-200">{{ entry.drinkName }}</strong>
                   </span>
                 </div>
-                <div class="text-xs text-muted flex items-center gap-2 mt-0.5">
+                <div class="text-xs text-muted flex flex-wrap items-center gap-x-2 mt-0.5">
                   <span>{{ formatFullTime(entry.createdAt) }}</span>
                   <span>•</span>
                   <span>{{ formatRelativeTime(entry.createdAt) }}</span>
@@ -964,7 +964,7 @@
             </div>
 
             <!-- Right: Beer Equivalent Badge -->
-            <div class="flex-shrink-0 flex items-center gap-2">
+            <div class="ml-9 flex shrink-0 items-center gap-2 sm:ml-0">
               <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">
                 +{{ Number(entry.beerEquivalent).toFixed(1) }} 🍺
               </span>
@@ -2301,8 +2301,27 @@ onUnmounted(() => {
 }
 
 .chart-container {
-  min-height: 380px;
   height: 380px;
+}
+
+.drink-name-input {
+  padding-inline-start: 2.5rem;
+}
+
+@media (width < 40rem) {
+  .stat-card {
+    padding: 0.75rem;
+  }
+
+  .chart-tab-btn {
+    min-height: 2.75rem;
+    padding: 0.5rem;
+    white-space: normal;
+  }
+
+  .chart-container {
+    height: 280px;
+  }
 }
 
 .drink-btn {

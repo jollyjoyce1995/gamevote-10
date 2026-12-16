@@ -4,11 +4,11 @@
       <div class="card">
         <div class="flex justify-between items-center mb-6 flex-wrap gap-2">
           <h2 class="text-lg font-bold">🏆 Results</h2>
-          <div v-if="availableRounds.length > 0" class="flex gap-2 bg-black/20 p-1 rounded-full overflow-x-auto">
+          <div v-if="availableRounds.length > 0" class="flex max-w-full gap-2 bg-black/20 p-1 rounded-full overflow-x-auto">
             <button
                 v-for="r in availableRounds"
                 :key="r"
-                class="px-4 py-1.5 text-sm font-semibold rounded-full transition-all whitespace-nowrap"
+                class="min-h-11 shrink-0 px-4 py-1.5 text-sm font-semibold rounded-full transition-all whitespace-nowrap sm:min-h-0"
                 :class="selectedRound === r ? 'shadow-lg bg-surface-1 text-primary' : 'text-muted hover:text-white'"
                 :style="selectedRound === r ? 'background:var(--c-surface-1);color:var(--c-primary)' : ''"
                 @click="selectedRound = r"
@@ -21,7 +21,7 @@
           <div
               v-for="(entry, idx) in sortedResults"
               :key="entry.name"
-              class="flex items-center gap-3 sm:gap-4 p-2.5 rounded-xl transition-transform hover:translate-x-0.5"
+              class="grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-2 p-2.5 rounded-xl transition-transform hover:translate-x-0.5 sm:flex sm:gap-4"
               style="background: var(--c-surface, rgba(255,255,255,0.03))"
           >
             <!-- Rank badge -->
@@ -48,13 +48,13 @@
             </div>
 
             <!-- Name + AppID -->
-            <div class="min-w-0 w-32 flex-shrink-0">
-              <p class="text-sm font-semibold truncate">{{ entry.name }}</p>
+            <div class="col-span-2 min-w-0 sm:w-32 sm:shrink-0">
+              <p class="text-sm font-semibold wrap-anywhere sm:truncate">{{ entry.name }}</p>
               <p v-if="entry.appId" class="text-xs" style="color:var(--c-muted)">AppID {{ entry.appId }}</p>
             </div>
 
             <!-- Score bar -->
-            <div class="flex-1 h-3 rounded-full overflow-hidden" style="background:var(--c-border)">
+            <div class="col-span-3 flex-1 h-3 rounded-full overflow-hidden" style="background:var(--c-border)">
               <div
                   class="h-full rounded-full transition-all"
                   :style="{ width: barWidth(entry.score) + '%', background: entry.score > 0 ? 'var(--c-success)' : entry.score < 0 ? 'var(--c-danger)' : 'var(--c-muted)' }"
@@ -69,7 +69,9 @@
           </div>
         </div>
         <!-- Pie Chart -->
-        <canvas ref="pieChartEl" style="max-height:260px"></canvas>
+        <div class="relative h-56 sm:h-[260px]">
+          <canvas ref="pieChartEl" class="w-full"></canvas>
+        </div>
       </div>
     </section>
   </section>
@@ -164,6 +166,7 @@ function renderPieChart() {
       }]
     },
     options: {
+      maintainAspectRatio: false,
       plugins: {
         legend: {labels: {color: '#e2e8f0', font: {size: 12}}},
       }

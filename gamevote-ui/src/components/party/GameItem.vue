@@ -1,17 +1,18 @@
 <template>
   <div
-      class="flex items-center gap-4 px-2 rounded-2xl relative group overflow-hidden transition-all duration-200 cursor-pointer hover:bg-gray-700"
+      class="flex min-w-0 items-center gap-2 px-2 rounded-2xl relative group overflow-hidden transition-all duration-200 cursor-pointer hover:bg-gray-700 sm:gap-4"
+      :class="{ 'flex-wrap p-3 sm:flex-nowrap': mode === 'voting' }"
       @click="handleClick"
   >
-    <img v-if="imageUrl" :src="imageUrl" class="w-1/4 object-cover rounded shadow-sm" alt=""/>
-    <div class="flex-1">
+    <img v-if="imageUrl" :src="imageUrl" class="w-16 shrink-0 object-cover rounded shadow-sm sm:w-1/4" alt=""/>
+    <div class="min-w-0 flex-1 wrap-anywhere">
       <p class="text-sm font-semibold">{{ gameName }}</p>
       <p v-if="appId" class="text-xs" style="color:var(--c-muted)">Steam AppID {{ appId }}</p>
     </div>
-    <button v-if="mode == 'suggestion'" class="btn btn-primary btn-sm" @click.stop="$emit('nominate')">Nominate</button>
-    <button v-if="mode == 'nominated'" class="btn btn-primary btn-sm" @click.stop="$emit('remove', gameName)">Remove
+    <button v-if="mode == 'suggestion'" class="btn btn-primary btn-sm shrink-0" @click.stop="$emit('nominate')">Nominate</button>
+    <button v-if="mode == 'nominated'" class="btn btn-primary btn-sm shrink-0" @click.stop="$emit('remove', gameName)">Remove
     </button>
-    <div v-if="mode == 'voting'" class="flex gap-2">
+    <div v-if="mode == 'voting'" class="flex shrink-0 basis-full justify-end gap-2 sm:basis-auto">
       <button
           class="vote-btn like"
           :class="{ active: like === 1 }"

@@ -4,15 +4,15 @@
       <h2 class="text-lg font-bold mb-4">🎮 Nominate Games</h2>
 
       <!-- Steam search -->
-      <div class="flex gap-4 mb-4">
+      <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:gap-4">
         <input
           v-model="gameSearch"
           name="gameSearch"
-          class="input py-0"
+          class="input min-w-0"
           placeholder="Search Steam games..."
           @input="onSearchInput"
         />
-        <button class="btn btn-primary" @click="submitCustomGame">Add Custom</button>
+        <button class="btn btn-primary shrink-0" @click="submitCustomGame">Add Custom</button>
       </div>
 
       <!-- Steam suggestions -->
