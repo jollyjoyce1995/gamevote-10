@@ -6,6 +6,7 @@ WORKDIR /ui
 COPY gamevote-ui/package.json gamevote-ui/bun.lock ./
 RUN bun install --frozen-lockfile
 COPY gamevote-ui/ ./
+ARG VITE_APP_VERSION
 # The generated API client is committed, so the spec isn't needed here.
 RUN bun --bun run build-only
 

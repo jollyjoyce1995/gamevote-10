@@ -1,5 +1,5 @@
 <template>
-  <main class="min-h-dvh flex items-center justify-center p-4">
+  <main class="flex flex-1 items-center justify-center p-4">
     <div class="card w-full max-w-sm text-center">
       <div class="mb-8">
         <div class="text-5xl mb-3">🎲</div>

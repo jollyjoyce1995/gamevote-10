@@ -13,6 +13,10 @@
         <component :is="Component" :key="$route.fullPath" />
       </Transition>
     </RouterView>
+
+    <footer class="mt-auto border-t border-slate-800 px-4 py-3 text-center text-sm text-slate-400">
+      {{ versionLabel }}
+    </footer>
   </div>
 </template>
 
@@ -24,6 +28,8 @@ import { useAuthStore } from '@/stores/auth'
 
 const authStore = useAuthStore()
 const router = useRouter()
+const appVersion = import.meta.env.VITE_APP_VERSION?.trim()
+const versionLabel = appVersion ? `Version ${appVersion}` : 'Development'
 
 // Validate session on app startup
 onMounted(async () => {
@@ -37,7 +43,7 @@ onMounted(async () => {
 
 <style>
 #app {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
