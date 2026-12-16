@@ -1,12 +1,12 @@
 <template>
-  <main class="min-h-screen flex items-center justify-center px-6 py-10 bg-slate-950/20">
+  <main class="flex flex-1 items-start justify-center bg-slate-950/20 px-4 py-6 sm:items-center sm:px-6 sm:py-10">
     <div class="card w-full max-w-xl shadow-2xl border border-indigo-500/20">
       <h1 class="text-3xl font-extrabold mb-1 grad-text">Create a Party</h1>
       <p class="text-sm mb-8" style="color:var(--c-muted)">Select the attendees for tonight's session</p>
 
       <!-- Attendees -->
       <div class="mb-8">
-        <div class="flex items-center justify-between mb-4">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
           <label class="text-sm font-bold uppercase tracking-wider text-indigo-400">Available Users</label>
           <span class="text-xs text-muted">{{ attendees.length }} selected</span>
         </div>
@@ -16,24 +16,24 @@
             v-for="u in allUsers"
             :key="u.username"
             @click="toggleAttendee(u.username || '')"
-            class="flex items-center justify-between px-4 py-3 rounded-xl cursor-pointer transition-all duration-200 group"
+            class="flex items-center justify-between gap-2 px-4 py-3 rounded-xl cursor-pointer transition-all duration-200 group"
             :class="attendees.includes(u.username || '') 
               ? 'bg-indigo-500/10 border-indigo-500/40 border' 
               : 'bg-white/5 border-transparent border hover:bg-white/10 hover:border-white/10'"
           >
-            <div class="flex items-center gap-3">
+            <div class="flex min-w-0 items-center gap-3">
               <div 
-                class="w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-inner"
+                class="w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-lg shadow-inner"
                 :class="attendees.includes(u.username || '') ? 'bg-indigo-500 text-white' : 'bg-slate-800 text-slate-400'"
               >
                 {{ u.username?.charAt(0).toUpperCase() }}
               </div>
-              <span class="font-medium" :class="attendees.includes(u.username || '') ? 'text-indigo-200' : 'text-slate-300'">
+              <span class="min-w-0 wrap-anywhere font-medium" :class="attendees.includes(u.username || '') ? 'text-indigo-200' : 'text-slate-300'">
                 {{ u.username }}
               </span>
             </div>
             <div 
-              class="w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors"
+              class="w-6 h-6 shrink-0 rounded-full border-2 flex items-center justify-center transition-colors"
               :class="attendees.includes(u.username || '') 
                 ? 'bg-indigo-500 border-indigo-500' 
                 : 'border-slate-700 group-hover:border-slate-500'"
@@ -48,7 +48,7 @@
         ⚠️ {{ error }}
       </p>
 
-      <div class="flex gap-4">
+      <div class="flex flex-col-reverse gap-3 sm:flex-row sm:gap-4">
         <RouterLink to="/" class="btn btn-ghost flex-1 justify-center py-3">Cancel</RouterLink>
         <button
           class="btn btn-primary flex-1 py-3 text-lg font-bold shadow-lg shadow-indigo-500/20"
