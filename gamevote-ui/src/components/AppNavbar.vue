@@ -2,7 +2,10 @@
   <nav class="glass grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 py-2 lg:sticky lg:top-0 lg:z-50 lg:flex lg:justify-between lg:gap-4 lg:px-6">
     <!-- Left: Logo + Party code -->
     <div class="contents lg:flex lg:min-w-0 lg:items-center lg:gap-4">
-      <RouterLink to="/" class="whitespace-nowrap text-xl font-extrabold grad-text tracking-tight sm:text-3xl">🎲 GameVote</RouterLink>
+      <RouterLink to="/" class="flex items-center gap-1.5 whitespace-nowrap text-xl font-extrabold grad-text tracking-tight sm:gap-2.5 sm:text-3xl">
+        <img src="/logo.svg" alt="" class="h-7 w-7 shrink-0 sm:h-9 sm:w-9" />
+        <span>GameVote X</span>
+      </RouterLink>
       <div v-if="partyCode" class="col-span-2 row-start-2 flex min-w-0 items-center gap-3 lg:gap-4">
         <span class="hidden text-muted text-lg lg:inline">›</span>
         <span class="wrap-anywhere font-semibold text-indigo-300 lg:text-lg">{{ partyCode }}</span>
